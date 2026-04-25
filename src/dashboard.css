@@ -1,0 +1,379 @@
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+/* Layout */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #111827;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.logo {
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.sidebar li.active,
+.sidebar li:hover {
+  background: #7c3aed;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.topbar input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 250px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logout */
+.logout-btn {
+  background: #ff4d6d;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1 1 200px;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.card.purple {
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("./images/workout.jpg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+.card.blue { 
+    background-image:  linear-gradient(rgba(0,0,0,0.6), rgba(0, 0, 0, 0.248)),
+    url('./images/calo3.png');
+    background-size: cover;
+    background-position: center;
+ }
+.card.green { background: #10b981; }
+.card.orange { background: #f59e0b; }
+
+/* Chart */
+.chart-box {
+  height: 200px;
+  background: #1e293b;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right Panel */
+.right {
+  width: 250px;
+  padding: 20px;
+  background: #111827;
+}
+
+.progress-card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.circle {
+  width: 100px;
+  height: 100px;
+  margin: auto;
+  border-radius: 50%;
+  background: conic-gradient(#7c3aed 72%, #333 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goals {
+  margin-top: 20px;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+/* Mobile Menu */
+.menu-btn {
+  display: none;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1024px) {
+  .right {
+    display: none;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+  .menu-btn {
+    display: block;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 1000;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    height: 100%;
+    z-index: 999;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .topbar input {
+    width: 100%;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .card {
+    padding: 15px;
+    font-size: 14px;
+  }
+
+  .chart-box {
+    height: 150px;
+  }
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #020617;
+  border: 1px solid #1e293b;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.search-box button {
+  background: #1e293b;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+}
+
+.clear-btn {
+  cursor: pointer;
+}
+
+.filter {
+  padding: 8px;
+  background: #020617;
+  border: 1px solid #1e293b;
+  color: white;
+  border-radius: 6px;
+}
+
+/* ===== ROLE-BASED DASHBOARD STYLES ===== */
+
+/* Role Badge */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 2px solid;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.role-emoji {
+  font-size: 18px;
+}
+
+.role-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Admin Section Cards */
+.admin-section .card {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 107, 107, 0.05));
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+/* Trainer Section Cards */
+.trainer-section .card.teal {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(78, 205, 196, 0.05));
+  border: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+.trainer-section .card.cyan {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.25), rgba(78, 205, 196, 0.1));
+  border: 1px solid rgba(78, 205, 196, 0.4);
+}
+
+.trainer-section .card.mint {
+  background: linear-gradient(135deg, rgba(149, 225, 211, 0.2), rgba(149, 225, 211, 0.05));
+  border: 1px solid rgba(149, 225, 211, 0.3);
+}
+
+/* Member Section */
+.member-section .card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Admin Chart */
+.admin-section .chart {
+  margin-top: 20px;
+  background: rgba(255, 107, 107, 0.05);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+/* Trainer Chart */
+.trainer-section .chart {
+  margin-top: 20px;
+  background: rgba(78, 205, 196, 0.05);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(78, 205, 196, 0.2);
+}
+
+/* Member Chart */
+.member-section .chart {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Loading Screen */
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .role-badge {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .role-emoji {
+    font-size: 16px;
+  }
+
+  .admin-section .chart,
+  .trainer-section .chart,
+  .member-section .chart {
+    margin-top: 15px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-badge {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .admin-section .chart,
+  .trainer-section .chart,
+  .member-section .chart {
+    margin-top: 10px;
+    padding: 10px;
+  }
+}
